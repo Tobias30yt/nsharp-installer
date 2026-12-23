@@ -1,0 +1,102 @@
+N# DEVELOPMENT KIT - PROPRIETARY SOFTWARE LICENSE
+Copyright (c) 2026 Tobias30yt. All rights reserved.
+
+This license applies to the N# Development Kit, including its compiler, tools,
+libraries, documentation, examples, templates, and source code, unless a file
+or component carries a separate third-party license. The separate license for
+the N# VS Code extension is also proprietary. Third-party components remain
+subject to their own notices and license terms.
+
+1. Limited permission
+You may install and use the unmodified N# Development Kit for personal or
+internal development purposes. This permission is non-exclusive and
+non-transferable. No ownership or other rights are transferred to you.
+
+2. Restrictions
+Except where applicable law does not allow a restriction, you may not modify,
+adapt, translate, or create derivative works of the N# Development Kit or its
+source code; publish, redistribute, sublicense, sell, rent, or share the kit
+or source code; remove copyright or proprietary notices; or reverse engineer,
+decompile, or disassemble the software. You may not use the source code to
+make or distribute a modified version. These restrictions do not limit rights
+that applicable law makes non-waivable.
+
+3. Ownership
+The N# Development Kit and its source code are proprietary and remain the
+property of Tobias30yt and/or their respective rights holders. Public access
+to a repository permits viewing and downloading only as allowed by applicable
+law and the terms of the hosting service; it does not grant an open-source
+license or permission to modify or redistribute the software.
+
+4. No warranty and limitation of liability
+The kit is provided "AS IS" and without promises that it will be error-free,
+secure, suitable for a particular purpose, or continuously available, to the
+maximum extent permitted by applicable law. To the maximum extent permitted
+by law, Tobias30yt is not liable for indirect or consequential loss, loss of
+data, loss of profits, or business interruption. Nothing in this license
+excludes or limits liability where such exclusion or limitation is prohibited
+by applicable law, including liability for intent, gross negligence, injury
+to life, body or health, or other mandatory statutory liability. Where the
+law requires liability for slight negligence, it is limited to foreseeable,
+typical damage from breach of a material contractual obligation, to the
+extent that limitation is lawful.
+
+5. Termination and law
+This permission ends automatically if you materially breach this license.
+You must stop using and delete copies you are not legally entitled to keep.
+Mandatory rights under applicable law remain unaffected. No governing-law or
+venue term is imposed by this notice.
+
+N# DEVELOPMENT KIT - PROPRIETAERE SOFTWARELIZENZ
+Copyright (c) 2026 Tobias30yt. Alle Rechte vorbehalten.
+
+Diese Lizenz gilt fuer das N# Development Kit einschliesslich Compiler,
+Werkzeugen, Bibliotheken, Dokumentation, Beispielen, Vorlagen und Quellcode,
+soweit fuer einzelne Dateien oder Komponenten keine gesonderte Drittanbieter-
+Lizenz gilt. Auch die N# VS-Code-Erweiterung ist proprietaer lizenziert.
+Drittanbieter-Komponenten bleiben ihren eigenen Hinweisen und Lizenzbedingungen
+unterworfen.
+
+1. Beschraenkte Erlaubnis
+Du darfst das unveraenderte N# Development Kit fuer persoenliche oder interne
+Entwicklungszwecke installieren und nutzen. Die Erlaubnis ist nicht
+ausschliesslich und nicht uebertragbar. Eigentum oder weitere Rechte werden
+nicht uebertragen.
+
+2. Beschraenkungen
+Soweit zwingendes Recht nichts anderes bestimmt, darfst du das N# Development
+Kit oder seinen Quellcode nicht aendern, anpassen, uebersetzen oder davon
+abgeleitete Werke erstellen. Du darfst das Kit oder den Quellcode nicht
+veroeffentlichen, weitergeben, unterlizenzieren, verkaufen, vermieten oder
+teilen, keine Urheberrechts- oder Schutzvermerke entfernen und die Software
+nicht zurueckentwickeln, dekompilieren oder disassemblieren. Zwingende,
+nicht abdingbare gesetzliche Rechte bleiben unberuehrt.
+
+3. Rechteinhaberschaft
+Das N# Development Kit und sein Quellcode sind proprietaer und verbleiben im
+Eigentum von Tobias30yt und/oder den jeweiligen Rechteinhabern. Der oeffentliche
+Zugriff auf ein Repository erlaubt nur das Ansehen und Herunterladen im Rahmen
+des anwendbaren Rechts und der Bedingungen des Hosting-Dienstes. Er erteilt
+keine Open-Source-Lizenz und keine Erlaubnis, die Software zu aendern oder
+weiterzuverbreiten.
+
+4. Keine Gewaehrleistung und Haftungsbegrenzung
+Das Kit wird "WIE BESEHEN" bereitgestellt. Soweit gesetzlich zulaessig, werden
+keine Zusagen gegeben, dass es fehlerfrei, sicher, fuer einen bestimmten Zweck
+geeignet oder jederzeit verfuegbar ist. Soweit gesetzlich zulaessig, haftet
+Tobias30yt nicht fuer mittelbare Schaeden oder Folgeschaeden, Datenverlust,
+entgangenen Gewinn oder Betriebsunterbrechung. Nichts in dieser Lizenz schliesst
+eine Haftung aus oder begrenzt sie, soweit ein solcher Ausschluss oder eine
+solche Begrenzung gesetzlich verboten ist. Das betrifft insbesondere Haftung
+bei Vorsatz, grober Fahrlaessigkeit, Verletzung von Leben, Koerper oder
+Gesundheit sowie sonstige zwingende gesetzliche Haftung. Soweit das Gesetz bei
+leichter Fahrlaessigkeit eine Haftung verlangt, ist sie, soweit zulaessig, auf
+den vorhersehbaren, vertragstypischen Schaden aus der Verletzung einer
+wesentlichen Vertragspflicht begrenzt.
+
+5. Beendigung und Recht
+Bei einem wesentlichen Verstoss gegen diese Lizenz endet die Erlaubnis
+automatisch. Du musst die Nutzung einstellen und Kopien loeschen, zu deren
+Aufbewahrung du nicht gesetzlich berechtigt bist. Zwingende gesetzliche Rechte
+bleiben unberuehrt. Dieser Hinweis legt kein anwendbares Recht und keinen
+Gerichtsstand fest.

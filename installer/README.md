@@ -1,5 +1,10 @@
 # N# Windows installer
 
+The installer displays the proprietary N# license before setup. It permits
+personal or internal use of the unmodified kit and prohibits changing or
+redistributing the kit and its source code, subject to non-waivable rights
+under applicable law. See the repository's `LICENSE` for the full text.
+
 `NSharp-Setup-v0.0.6-alpha.msi` is a small per-user bootstrap MSI. It contains
 only the PowerShell installer and MSI UI. During setup it downloads the matching
 portable NSDK ZIP and SHA-256 file from the GitHub release, verifies the archive,

@@ -1,5 +1,10 @@
 # N# Installer source
 
+N# is proprietary software. The source is published for inspection only;
+modification and redistribution are not licensed, subject to non-waivable
+rights under applicable law. The MSI displays the license before installation.
+See [`LICENSE`](LICENSE) for the full terms.
+
 This public repository contains the Windows bootstrap MSI source for N#.
 The full development kit lives in [`Tobias30yt/nsharp`](https://github.com/Tobias30yt/nsharp).
 Installer binaries, portable SDK archives, and their checksums are published in
