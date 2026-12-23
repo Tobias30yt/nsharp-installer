@@ -21,7 +21,7 @@ Build the MSI locally on a machine with the .NET SDK and WiX Toolset 5.0.2:
 
 ```powershell
 dotnet tool install --global wix --version 5.0.2
-wix extension add WixToolset.UI.wixext
+wix extension add --global WixToolset.UI.wixext/5.0.2
 wix build installer/Product.wxs -arch x64 -ext WixToolset.UI.wixext `
   -d ReleaseTag=v0.0.6-alpha -d MsiVersion=0.0.6 `
   -o dist/NSharp-Setup-v0.0.6-alpha.msi
