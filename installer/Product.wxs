@@ -13,7 +13,6 @@
     </StandardDirectory>
 
     <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf" />
-    <Property Id="NSHARPPOWERSHELL" Value="[SystemFolder]WindowsPowerShell\v1.0\powershell.exe" />
     <Feature Id="Main" Title="N# Development Kit installer" Level="1" AllowAbsent="no">
       <ComponentGroupRef Id="InstallerFiles" />
     </Feature>
@@ -23,9 +22,9 @@
 
     <ui:WixUI Id="WixUI_FeatureTree" />
 
-    <CustomAction Id="InstallKit" Property="NSHARPPOWERSHELL" ExeCommand="-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot;" Execute="immediate" Return="check" />
-    <CustomAction Id="InstallKitWithVSCode" Property="NSHARPPOWERSHELL" ExeCommand="-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot; -InstallExtension" Execute="immediate" Return="check" />
-    <CustomAction Id="UninstallKit" Property="NSHARPPOWERSHELL" ExeCommand="-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot; -Uninstall" Execute="immediate" Return="ignore" />
+    <CustomAction Id="InstallKit" Directory="INSTALLFOLDER" ExeCommand="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot;" Execute="immediate" Return="check" />
+    <CustomAction Id="InstallKitWithVSCode" Directory="INSTALLFOLDER" ExeCommand="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot; -InstallExtension" Execute="immediate" Return="check" />
+    <CustomAction Id="UninstallKit" Directory="INSTALLFOLDER" ExeCommand="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Install-NSharp.ps1&quot; -ReleaseTag &quot;$(var.ReleaseTag)&quot; -Uninstall" Execute="immediate" Return="ignore" />
     <InstallExecuteSequence>
       <Custom Action="InstallKitWithVSCode" After="InstallFiles" Condition="NOT Installed AND &amp;VSCodeExtension=3" />
       <Custom Action="InstallKit" After="InstallFiles" Condition="NOT Installed AND &amp;VSCodeExtension&lt;&gt;3" />
