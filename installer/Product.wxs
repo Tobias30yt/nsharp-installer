@@ -12,7 +12,7 @@
       </Directory>
     </StandardDirectory>
 
-    <Property Id="WixUILicenseRtf" Value="installer\License.rtf" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf" />
     <Property Id="NSHARPPOWERSHELL" Value="[SystemFolder]WindowsPowerShell\v1.0\powershell.exe" />
     <Feature Id="Main" Title="N# Development Kit installer" Level="1" AllowAbsent="no">
       <ComponentGroupRef Id="InstallerFiles" />
