@@ -1,132 +1,69 @@
-name: Publish N# Development Kit release
+name: Build and attach N# installer
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Exact v-prefixed source tag in Tobias30yt/nsharp; blank uses main VERSION
-        required: false
-        default: ''
-  schedule:
-    - cron: '17 * * * *'
+        description: Existing release tag that already has the SDK ZIP and checksum
+        required: true
 
 permissions:
   contents: write
 
 jobs:
-  publish:
+  installer:
     runs-on: windows-latest
     steps:
-      - name: Read the public SDK version
-        uses: actions/checkout@v4
-        with:
-          repository: Tobias30yt/nsharp
-          ref: main
-          path: sdk-head
-
-      - name: Check version and skip existing releases
-        id: version
+      - name: Validate release assets
+        id: release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          REQUESTED_RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || github.event.inputs.release_tag }}
         run: |
-          if ($env:REQUESTED_RELEASE_TAG) {
-            $tag = $env:REQUESTED_RELEASE_TAG.Trim()
-            if ($tag -notmatch '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Invalid release tag: $tag" }
-          } else {
-            $version = (Get-Content sdk-head/VERSION -Raw).Trim()
-            if ($version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Invalid SDK version: $version" }
-            $tag = "v$version"
-          }
-          gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName *> $null
-          if ($LASTEXITCODE -eq 0) {
-            "skip=true" >> $env:GITHUB_OUTPUT
-            Write-Output "Release $tag already exists; skipping."
-            exit 0
-          }
-          gh api "repos/Tobias30yt/nsharp/git/ref/tags/$tag" *> $null
-          if ($LASTEXITCODE -ne 0) {
-            if ($env:REQUESTED_RELEASE_TAG) { throw "Source tag $tag does not exist in Tobias30yt/nsharp." }
-            "skip=true" >> $env:GITHUB_OUTPUT
-            Write-Output "Source tag $tag has not been pushed yet; skipping."
-            exit 0
-          }
-          "skip=false" >> $env:GITHUB_OUTPUT
+          $tag = $env:RELEASE_TAG.Trim()
+          if ($tag -notmatch '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Invalid release tag: $tag" }
+          $version = $tag.Substring(1)
+          $archive = "NSDK-$version-windows-x86_64.zip"
+          $checksum = "$archive.sha256"
+          $assets = gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets | ConvertFrom-Json
+          $names = @($assets.assets | ForEach-Object { $_.name })
+          if ($archive -notin $names -or $checksum -notin $names) { throw "Release $tag needs $archive and $checksum before the MSI can be built." }
           "tag=$tag" >> $env:GITHUB_OUTPUT
-          "version=$($tag.Substring(1))" >> $env:GITHUB_OUTPUT
-          "msi_version=$($tag.Substring(1).Split('-')[0])" >> $env:GITHUB_OUTPUT
-
-      - name: Check out tagged SDK source
-        if: steps.version.outputs.skip != 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: Tobias30yt/nsharp
-          ref: ${{ steps.version.outputs.tag }}
-          path: sdk
+          "msi_version=$($version.Split('-')[0])" >> $env:GITHUB_OUTPUT
 
       - name: Check out public installer sources
-        if: steps.version.outputs.skip != 'true'
         uses: actions/checkout@v4
         with:
           repository: Tobias30yt/nsharp-installer
           ref: main
           path: installer-source
 
-      - uses: actions/setup-python@v5
-        if: steps.version.outputs.skip != 'true'
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        if: steps.version.outputs.skip != 'true'
-        with:
-          node-version: '20'
       - uses: actions/setup-dotnet@v4
-        if: steps.version.outputs.skip != 'true'
         with:
           dotnet-version: '8.0.x'
 
-      - name: Use public installer source
-        if: steps.version.outputs.skip != 'true'
+      - name: Stage and build the small MSI
         shell: pwsh
-        run: Copy-Item installer-source/installer/* sdk/installer/ -Recurse -Force
-
-      - name: Test and package VS Code extension
-        if: steps.version.outputs.skip != 'true'
-        working-directory: sdk/vscode-extension
         run: |
-          npm ci
-          npm test
-          npm run package
-
-      - name: Test SDK and native toolchain
-        if: steps.version.outputs.skip != 'true'
-        working-directory: sdk
-        run: python -m unittest discover -s tests -v
-
-      - name: Build portable SDK archive
-        if: steps.version.outputs.skip != 'true'
-        working-directory: sdk
-        run: python nsdk_dist.py
-
-      - name: Build MSI bootstrap installer
-        if: steps.version.outputs.skip != 'true'
-        shell: pwsh
-        working-directory: sdk
-        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'nsharp-msi-stage'
+          $installerDirectory = Join-Path $stage 'installer'
+          New-Item -ItemType Directory -Path $installerDirectory -Force | Out-Null
+          Copy-Item installer-source/installer/* $installerDirectory -Recurse -Force
           dotnet tool install --global wix
-          "$env:USERPROFILE\.dotnet\tools\wix.exe" extension add WixToolset.UI.wixext
-          "$env:USERPROFILE\.dotnet\tools\wix.exe" build installer/Product.wxs -arch x64 -ext WixToolset.UI.wixext -d "ReleaseTag=${{ steps.version.outputs.tag }}" -d "MsiVersion=${{ steps.version.outputs.msi_version }}" -o "dist/NSharp-Setup-${{ steps.version.outputs.tag }}.msi"
+          $wix = Join-Path $env:USERPROFILE '.dotnet\tools\wix.exe'
+          & $wix extension add WixToolset.UI.wixext
+          Push-Location $stage
+          & $wix build 'installer/Product.wxs' -arch x64 -ext WixToolset.UI.wixext -d "ReleaseTag=${{ steps.release.outputs.tag }}" -d "MsiVersion=${{ steps.release.outputs.msi_version }}" -o (Join-Path $env:RUNNER_TEMP "NSharp-Setup-${{ steps.release.outputs.tag }}.msi")
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { throw "WiX failed with exit code $LASTEXITCODE." }
 
-      - name: Publish public HTTPS download assets
-        if: steps.version.outputs.skip != 'true'
+      - name: Attach MSI to the public release
         shell: pwsh
-        working-directory: sdk
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $archive = "dist/NSDK-${{ steps.version.outputs.version }}-windows-x86_64.zip"
-          $checksum = "$archive.sha256"
-          $installer = "dist/NSharp-Setup-${{ steps.version.outputs.tag }}.msi"
-          if (-not (Test-Path $archive) -or -not (Test-Path $checksum) -or -not (Test-Path $installer)) { throw 'Release assets are missing.' }
-          gh release create --repo $env:GITHUB_REPOSITORY "${{ steps.version.outputs.tag }}" $archive $checksum $installer --generate-notes
+          $installer = Join-Path $env:RUNNER_TEMP "NSharp-Setup-${{ steps.release.outputs.tag }}.msi"
+          gh release upload --repo $env:GITHUB_REPOSITORY "${{ steps.release.outputs.tag }}" $installer --clobber

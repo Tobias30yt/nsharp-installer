@@ -8,12 +8,13 @@ current user's PATH. The Feature Selection page has an optional checkbox for
 the bundled VS Code extension. VS Code must already be installed to select it.
 
 The public `Tobias30yt/nsharp-installer` repository holds this installer source.
-The release workflow runs from `Tobias30yt/nsharp-releases`, checks the public
-SDK and installer source repositories, and publishes all three assets into its
-own Releases page. It checks hourly for a new source tag matching `VERSION` and
-also supports a manual run by exact tag. It uses the built-in GitHub Actions
-token for its own repository; no cross-repository write token is needed. The installer downloads its ZIP over
-HTTPS from `nsharp-releases` with Windows `curl.exe`. Current release assets are
+The release workflow runs from `Tobias30yt/nsharp-releases`. When a release
+with the portable SDK ZIP and checksum is published, it builds the MSI from the
+public installer source and attaches it to that release. It can also be started
+manually for an existing release. It uses the built-in GitHub Actions token for
+its own repository; no cross-repository write token is needed. The installer
+downloads its ZIP over HTTPS from `nsharp-releases` with Windows `curl.exe`.
+Current release assets are
 `NSDK-0.0.6-alpha-windows-x86_64.zip`, its `.sha256` file, and
 `NSharp-Setup-v0.0.6-alpha.msi`.
 
