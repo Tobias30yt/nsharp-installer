@@ -24,9 +24,10 @@ that applicable law makes non-waivable.
 3. Ownership
 The N# Development Kit and its source code are proprietary and remain the
 property of Tobias30yt and/or their respective rights holders. Public access
-to a repository permits viewing and downloading only as allowed by applicable
-law and the terms of the hosting service; it does not grant an open-source
-license or permission to modify or redistribute the software.
+to a GitHub repository carries the limited view and fork rights granted by
+GitHub's terms for use within GitHub. Those platform rights do not grant an
+open-source license or permission to modify or use the software outside the
+scope of those terms.
 
 4. No warranty and limitation of liability
 The kit is provided "AS IS" and without promises that it will be error-free,
@@ -75,10 +76,10 @@ nicht abdingbare gesetzliche Rechte bleiben unberuehrt.
 3. Rechteinhaberschaft
 Das N# Development Kit und sein Quellcode sind proprietaer und verbleiben im
 Eigentum von Tobias30yt und/oder den jeweiligen Rechteinhabern. Der oeffentliche
-Zugriff auf ein Repository erlaubt nur das Ansehen und Herunterladen im Rahmen
-des anwendbaren Rechts und der Bedingungen des Hosting-Dienstes. Er erteilt
-keine Open-Source-Lizenz und keine Erlaubnis, die Software zu aendern oder
-weiterzuverbreiten.
+Zugriff auf ein GitHub-Repository umfasst die eingeschraenkten Rechte zum
+Ansehen und Forken innerhalb von GitHub, die sich aus den GitHub-Bedingungen
+ergeben. Diese Plattformrechte erteilen keine Open-Source-Lizenz und keine
+Erlaubnis, die Software ausserhalb dieser Bedingungen zu aendern oder zu nutzen.
 
 4. Keine Gewaehrleistung und Haftungsbegrenzung
 Das Kit wird "WIE BESEHEN" bereitgestellt. Soweit gesetzlich zulaessig, werden
