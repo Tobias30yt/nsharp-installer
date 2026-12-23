@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="N# Development Kit" Manufacturer="Tobias30yt" Version="0.0.6.1" UpgradeCode="6C1EFEB6-AD7B-40D2-B9A0-DF60B49239B1" Scope="perUser" Platform="x64" InstallerVersion="500" Compressed="yes">
+  <Package Name="N# Development Kit" Manufacturer="Tobias30yt" Version="!(wix.MsiVersion)" UpgradeCode="6C1EFEB6-AD7B-40D2-B9A0-DF60B49239B1" Scope="perUser" Platform="x64" InstallerVersion="500" Compressed="yes">
     <MajorUpgrade DowngradeErrorMessage="A newer N# Development Kit is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
