@@ -31,6 +31,13 @@ jobs:
           $assets = gh release view $tag --repo $env:GITHUB_REPOSITORY --json assets | ConvertFrom-Json
           $names = @($assets.assets | ForEach-Object { $_.name })
           if ($archive -notin $names -or $checksum -notin $names) { throw "Release $tag needs $archive and $checksum before the MSI can be built." }
+          $download = Join-Path $env:RUNNER_TEMP 'nsharp-release-assets'
+          New-Item -ItemType Directory -Path $download -Force | Out-Null
+          gh release download $tag --repo $env:GITHUB_REPOSITORY --pattern $archive --pattern $checksum --dir $download
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the SDK release assets for verification.' }
+          $expected = ((Get-Content (Join-Path $download $checksum) -Raw).Trim() -split '\s+')[0].ToLowerInvariant()
+          $actual = (Get-FileHash (Join-Path $download $archive) -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($expected -notmatch '^[0-9a-f]{64}$' -or $actual -ne $expected) { throw 'The SDK archive failed SHA-256 verification.' }
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "msi_version=$($version.Split('-')[0])" >> $env:GITHUB_OUTPUT
 
@@ -59,6 +66,9 @@ jobs:
           & $wix build 'installer/Product.wxs' -arch x64 -ext WixToolset.UI.wixext -d "ReleaseTag=${{ steps.release.outputs.tag }}" -d "MsiVersion=${{ steps.release.outputs.msi_version }}" -o (Join-Path $env:RUNNER_TEMP "NSharp-Setup-${{ steps.release.outputs.tag }}.msi")
           Pop-Location
           if ($LASTEXITCODE -ne 0) { throw "WiX failed with exit code $LASTEXITCODE." }
+          $installer = Join-Path $env:RUNNER_TEMP "NSharp-Setup-${{ steps.release.outputs.tag }}.msi"
+          $digest = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath "$installer.sha256" -Value "$digest  $(Split-Path $installer -Leaf)" -Encoding ASCII
 
       - name: Attach MSI to the public release
         shell: pwsh
@@ -66,4 +76,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $installer = Join-Path $env:RUNNER_TEMP "NSharp-Setup-${{ steps.release.outputs.tag }}.msi"
-          gh release upload --repo $env:GITHUB_REPOSITORY "${{ steps.release.outputs.tag }}" $installer --clobber
+          gh release upload --repo $env:GITHUB_REPOSITORY "${{ steps.release.outputs.tag }}" $installer "$installer.sha256" --clobber

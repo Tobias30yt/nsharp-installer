@@ -14,9 +14,8 @@ public installer source and attaches it to that release. It can also be started
 manually for an existing release. It uses the built-in GitHub Actions token for
 its own repository; no cross-repository write token is needed. The installer
 downloads its ZIP over HTTPS from `nsharp-releases` with Windows `curl.exe`.
-Current release assets are
-`NSDK-0.0.6-alpha-windows-x86_64.zip`, its `.sha256` file, and
-`NSharp-Setup-v0.0.6-alpha.msi`.
+Current release assets are `NSDK-0.0.6-alpha-windows-x86_64.zip` and its
+`.sha256`, plus `NSharp-Setup-v0.0.6-alpha.msi` and its `.sha256`.
 
 Build the MSI locally on a machine with the .NET SDK and WiX Toolset v4 or later:
 
